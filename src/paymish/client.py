@@ -57,8 +57,7 @@ class HttpClient:
         url = f"{self.base_url}{endpoint}"
         opts = options or {}
 
-        # Support passing either
-        # {"headers": ..., "idempotency_key": ..., "custom_timeout": ...}
+        # Support passing either {"headers": ..., "idempotency_key": ..., "custom_timeout": ...}
         # or a plain dictionary of headers directly.
         has_structured_opts = any(
             key in opts
