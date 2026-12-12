@@ -1,0 +1,12 @@
+LICENSE
+README.md
+pyproject.toml
+src/paymish/client.py
+src/paymish/exceptions.py
+src/paymish/_utils/sanitize.py
+src/paymish_sdk.egg-info/PKG-INFO
+src/paymish_sdk.egg-info/SOURCES.txt
+src/paymish_sdk.egg-info/dependency_links.txt
+src/paymish_sdk.egg-info/requires.txt
+src/paymish_sdk.egg-info/top_level.txt
+tests/test_client.py
