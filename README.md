@@ -40,7 +40,7 @@ source .venv/bin/activate
 pip install -e .
 ```
 
-> **Requirement:** Python >= 3.11 is targeted in pyproject.toml, with requests as the runtime HTTP dependency.
+> **Requirement:** Python `>= 3.11` is targeted in `pyproject.toml`, with `requests` as the runtime HTTP dependency.
 
 ---
 
@@ -92,7 +92,12 @@ client = HttpClient(
 
 ### Constructor Options
 
-ParameterTypeDefaultDescriptionbase_urlstr"https://api.paymish.com"Base API endpoint. Enforces http or https scheme, requires a host, and strips trailing slashes.timeoutfloat10.0Default request timeout in seconds.max_retriesint3Maximum retry attempts for 5xx responses and requests.Timeout errors.retry_delay_msint500Base delay in milliseconds for exponential backoff (retry_delay_ms \* (2 \*\* (attempt - 1))).
+| Parameter        | Type    | Default                     | Description                                                                                         |
+| :--------------- | :------ | :-------------------------- | :-------------------------------------------------------------------------------------------------- |
+| `base_url`       | `str`   | `"https://api.paymish.com"` | Base API endpoint. Enforces `http` or `https` scheme, requires a host, and strips trailing slashes. |
+| `timeout`        | `float` | `10.0`                      | Default request timeout in seconds.                                                                 |
+| `max_retries`    | `int`   | `3`                         | Maximum retry attempts for retryable `5xx` responses and requests.Timeout errors.                   |
+| `retry_delay_ms` | `int`   | `500`                       | Base delay in milliseconds for exponential backoff (`retry_delay_ms * 2 ** (attempt - 1)`).         |
 
 ---
 
@@ -110,15 +115,11 @@ client.request(
 ) -> dict[str, Any]
 ```
 
-method (Required): HTTP verb ("GET", "POST", "PUT", "PATCH", "DELETE", etc.).
-
-endpoint (Required): Path appended to base_url (for example, "/v1/banks").
-
-body (Optional): Dict serialized as JSON, a dict containing "files" (and optional "data") for multipart uploads, or str/bytes sent as data.
-
-options (Optional): Either a structured options dict (headers, idempotency_key / idempotencyKey, custom_timeout / customTimeout) or a flat dict of string headers.
-
-custom_timeout (Optional): Per-request timeout override in seconds (takes precedence over options timeout and self.timeout).
+- `method` **(Required):** HTTP verb (`"GET"`, `"POST"`, `"PUT"`, `"PATCH"`, `"DELETE"`, etc.).
+- `endpoint` **(Required):** Path appended to `base_url` (for example, `"/v1/banks"`).
+- `body` **(Optional):** Dict serialized as JSON, a `dict` containing `"files"` (and optional `"data"`) for multipart uploads, or `str/bytes` sent as `data`.
+- `options` **(Optional):** Either a structured options dict (`headers`, `idempotency_key` / `idempotencyKey`, `custom_timeout` / `customTimeout`) or a flat dict of string headers.
+- `custom_timeout` **(Optional):** Per-request timeout override in seconds (takes precedence over `options` timeout and `self.timeout`).
 
 Resource wrappers (such as auth, banks, and transfers) will be documented here as they are ported.
 
@@ -126,7 +127,7 @@ Resource wrappers (such as auth, banks, and transfers) will be documented here a
 
 ## Error Handling
 
-Non-2xx HTTP responses, JSON payloads with "status": "error", non-JSON responses, and exhausted timeouts raise PaymishError:
+Non-2xx HTTP responses, JSON payloads with `"status": "error"`, non-JSON responses, and exhausted timeouts raise `PaymishError`:
 
 ```python
 from paymish.client import HttpClient
