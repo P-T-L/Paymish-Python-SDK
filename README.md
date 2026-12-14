@@ -139,6 +139,42 @@ Confirms that an account number exists at a bank and returns the account details
 - `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
 - **Returns:** `dict[str, Any]` API response payload.
 
+### Business Resource (`paymish.resources.business.Business`)
+
+#### `change_mode(payload, options=None)`
+
+Changes the mode (`True` for live, `False` for test/not live) of the business.
+
+- **Endpoint:** `POST /api/user-service/external/v1/change-business-mode`
+- `payload: ChangeBusinessModePayload | bool` **(Required):** A boolean or dict with `{"isLive": bool}`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_details(options=None)`
+
+Retrieves full details for the authenticated business profile.
+
+- **Endpoint:** `GET /api/user-service/external/v1/get-business-detail`
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `create_business(payload, options=None)`
+
+Adds a new business profile.
+
+- **Endpoint:** `POST /api/user-service/external/v1/add-new-business`
+- `payload: CreateBusinessPayload` **(Required):** Dict containing `countryId`, `businessName`, `businessCategory`, and optional `businessDescription`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `list_businesses(options=None)`
+
+Retrieves the list of businesses associated with the account.
+
+- **Endpoint:** `GET /api/user-service/external/v1/business-list`
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
 ---
 
 ## Error Handling
