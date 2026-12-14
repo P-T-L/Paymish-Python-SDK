@@ -8,18 +8,6 @@ The Python SDK for integrating with the **Paymish API**, built around `requests`
 
 ---
 
-## Current Status
-
-Core transport, error normalization, and payload sanitization are implemented and covered by unit tests:
-
-- `HttpClient` (`paymish.client`) — base URL validation/normalization, JSON/raw/multipart request handling, automatic idempotency keys, exponential backoff retries on `5xx` and timeouts, and `PaymishError` normalization.
-- `PaymishError` (`paymish.exceptions`) — structured API/transport error carrying `message`, `status_code`, `errors`, and sanitized `request_data`.
-- `sanitize` (`paymish._utils.sanitize`) — recursive redaction of sensitive keys and token/secret patterns.
-
-Resource modules are being ported incrementally and will be documented in **API Reference** as they are added.
-
----
-
 ## Features
 
 - **Resilient HTTP Engine:** Automatic retries with exponential backoff (`retry_delay_ms * 2^(attempt - 1)`) for transient `5xx` responses and request timeouts.
@@ -121,7 +109,16 @@ client.request(
 - `options` **(Optional):** Either a structured options dict (`headers`, `idempotency_key` / `idempotencyKey`, `custom_timeout` / `customTimeout`) or a flat dict of string headers.
 - `custom_timeout` **(Optional):** Per-request timeout override in seconds (takes precedence over `options` timeout and `self.timeout`).
 
-Resource wrappers (such as auth, banks, and transfers) will be documented here as they are ported.
+### Auth Resource (`paymish.resources.auth.Auth`)
+
+#### `generate_token(credentials, options=None)`
+
+Generates an authentication token using public and secret keys.
+
+- **Endpoint:** `POST /api/user-service/external/v1/generate-token`
+- `credentials: AuthCredentials` **(Required):** Dict containing `public_key` and `secret_key` strings.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
 
 ---
 
