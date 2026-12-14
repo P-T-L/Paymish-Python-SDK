@@ -1,3 +1,15 @@
 folder_structure
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments & build/test artifacts
 .venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
 .vscode/
