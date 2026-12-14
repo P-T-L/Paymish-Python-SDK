@@ -120,6 +120,25 @@ Generates an authentication token using public and secret keys.
 - `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
 - **Returns:** `dict[str, Any]` API response payload.
 
+### Banks Resource (`paymish.resources.banks.Banks`)
+
+#### `list(options=None)`
+
+Retrieves the list of banks supported by Paymish.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/bank`
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `resolve_account(params, options=None)`
+
+Confirms that an account number exists at a bank and returns the account details.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/bank/resolve`
+- `params: ResolveAccountParams` **(Required):** Dict containing `account_number` and `bank_code` strings.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
 ---
 
 ## Error Handling
