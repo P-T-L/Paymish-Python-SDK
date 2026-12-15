@@ -175,6 +175,53 @@ Retrieves the list of businesses associated with the account.
 - `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
 - **Returns:** `dict[str, Any]` API response payload.
 
+### Customer Resource (`paymish.resources.customer.Customer`)
+
+#### `create_customer(payload, options=None)`
+
+Creates a new customer record.
+
+- **Endpoint:** `POST /api/customer-service/external/v1/create`
+- `payload: CreateCustomerPayload` **(Required):** Dict with `email`, `firstName`, `lastName`, `phoneNumber`, `countryId`, and optional `dialingCodeId` or `businessId`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `update_customer(payload, options=None)`
+
+Updates an existing customer record.
+
+- **Endpoint:** `PUT /api/customer-service/external/v1/customer-update`
+- `payload: UpdateCustomerPayload` **(Required):** Dict containing `customerReference` and optional profile fields (`firstName`, `lastName`, `phoneNumber`, `dialingCodeId`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `list_customers(params=None, options=None)`
+
+Retrieves a paginated list of customers (defaults to `page=1` and `limit=10`).
+
+- **Endpoint:** `GET /api/customer-service/external/v1/list`
+- `params: ListCustomersParams | dict[str, Any] | None` **(Optional):** Query parameters such as `page`, `limit`, and `search`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `blacklist_customer(payload, options=None)`
+
+Blacklists or whitelists a customer.
+
+- **Endpoint:** `PUT /api/customer-service/external/v1/black-listed`
+- `payload: BlacklistCustomerPayload` **(Required):** Dict containing `customerReference` (`str`) and `isBlackListed` (`bool`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_customer_by_id(identifier, options=None)`
+
+Retrieves customer details by integer ID (accepts an `int`, numeric `str`, or dict with `customerId`, `id`, or `customerReference`).
+
+- **Endpoint:** `GET /api/customer-service/external/v1/get-customer-by-id`
+- `identifier: int | str | CustomerIdentifierObject` **(Required):** Customer ID or identifier dict.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
 ---
 
 ## Error Handling
