@@ -222,6 +222,63 @@ Retrieves customer details by integer ID (accepts an `int`, numeric `str`, or di
 - `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
 - **Returns:** `dict[str, Any]` API response payload.
 
+### Dedicated Virtual Account Resource (`paymish.resources.dedicated_virtual_account.DedicatedVirtualAccount`)
+
+#### `create_account(payload, options=None)`
+
+Creates a new dedicated virtual account.
+
+- **Endpoint:** `POST /api/transaction-service/external/v1/dedicated-virtual-accounts`
+- `payload: dict[str, Any]` **(Required):** Non-empty request payload dict.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `list_accounts(params=None, options=None)`
+
+Retrieves a paginated list of dedicated virtual accounts (defaults to `page=1` and `limit=10`).
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/dedicated-virtual-accounts`
+- `params: ListDedicatedAccountsParams | dict[str, Any] | None` **(Optional):** Query parameters such as `page`, `limit`, and `search`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_account_by_customer_id(identifier, options=None)`
+
+Retrieves a dedicated virtual account by customer ID.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/dedicated-virtual-accounts/{customerId}`
+- `identifier: int | str | DedicatedAccountIdentifierObject` **(Required):** Customer ID value or dict containing `customerId` or `id`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `update_account_by_customer_id(identifier, payload, options=None)`
+
+Updates a dedicated virtual account by customer ID.
+
+- **Endpoint:** `PUT /api/transaction-service/external/v1/dedicated-virtual-accounts/{customerId}`
+- `identifier: int | str | DedicatedAccountIdentifierObject` **(Required):** Customer ID value or dict containing `customerId` or `id`.
+- `payload: dict[str, Any]` **(Required):** Non-empty update payload dict.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `requery_account(params, options=None)`
+
+Requeries the status of a dedicated virtual account.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/dedicated-virtual-accounts/requery`
+- `params: RequeryDedicatedAccountParams` **(Required):** Dict with `account_number`, `provider_slug`, and optional `date`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `assign_account(payload, options=None)`
+
+Assigns a dedicated virtual account.
+
+- **Endpoint:** `POST /api/transaction-service/external/v1/dedicated-virtual-accounts/assign`
+- `payload: AssignDedicatedAccountPayload` **(Required):** Dict with `first_name`, `last_name`, `email`, and `phone`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
 ---
 
 ## Error Handling
