@@ -279,6 +279,44 @@ Assigns a dedicated virtual account.
 - `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
 - **Returns:** `dict[str, Any]` API response payload.
 
+### Dispute Resource (`paymish.resources.dispute.Dispute`)
+
+#### `create_dispute(payload, options=None)`
+
+Creates a dispute and optionally attaches evidence via `image`.
+
+- **Endpoint:** `POST /api/dispute-service/external/v1/create-dispute`
+- `payload: CreateDisputePayload` **(Required):** Dict with `transactionRef`, `disputeReason`, `disputeDescription`, and optional `image` (sent as multipart `data` + `files` when provided).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `list_disputes(params=None, options=None)`
+
+Retrieves a paginated list of disputes (defaults to `limit=10` and `page=1`).
+
+- **Endpoint:** `GET /api/dispute-service/external/v1/list`
+- `params: ListDisputesParams | dict[str, Any] | None` **(Optional):** Query parameters such as `limit`, `page`, and `search`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_dispute_details(transaction_ref, options=None)`
+
+Retrieves dispute details by transaction reference.
+
+- **Endpoint:** `GET /api/dispute-service/external/v1/dispute-details`
+- `transaction_ref: str | DisputeReferenceObject` **(Required):** Transaction reference string or dict containing `transactionRef` or `reference`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `update_dispute(payload, options=None)`
+
+Updates an existing dispute record.
+
+- **Endpoint:** `PUT /api/dispute-service/external/v1/update-dispute`
+- `payload: UpdateDisputePayload` **(Required):** Dict containing `tnxRef`, `reason`, and `status`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
 ---
 
 ## Error Handling
