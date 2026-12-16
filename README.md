@@ -317,6 +317,26 @@ Updates an existing dispute record.
 - `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
 - **Returns:** `dict[str, Any]` API response payload.
 
+### Initialize Checkout Resource (`paymish.resources.initialize_checkout.InitializeCheckout`)
+
+#### `initialize_transaction(payload, options=None)`
+
+Initializes a transaction.
+
+- **Endpoint:** `POST /api/transaction-service/external/v1/transaction-initialize`
+- `payload: InitializeTransactionPayload` **(Required):** Dict containing `email` (`str`) and `amount` (`str | int | float`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `initialize_dva(payload, options=None)`
+
+Initializes a transaction with a Dynamic Virtual Account (DVA).
+
+- **Endpoint:** `POST /api/transaction-service/external/v1/transaction-initialize/dva`
+- `payload: InitializeDvaPayload` **(Required):** Dict containing `email` (`str`), `amount` (`str | int | float`), and optional `reference` (`str`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
 ---
 
 ## Error Handling
