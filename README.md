@@ -549,6 +549,136 @@ Creates a new payment plan via the transaction service.
 - `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
 - **Returns:** `dict[str, Any]` API response payload.
 
+### Products Resource (`paymish.resources.products.Products`)
+
+#### `create_product(payload, options=None)`
+
+Creates a new product.
+
+- **Endpoint:** `POST /api/payment-service/external/v1/products/create-product`
+- `payload: CreateProductPayload | dict[str, Any]` **(Required):** Dict with `businessId`, `productName`, `productDescription`, `productPrice`, `quantityType`, `quantityStock`, and `isPhysical`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_products(params=None, options=None)`
+
+Retrieves a paginated list of products with optional filters.
+
+- **Endpoint:** `GET /api/payment-service/external/v1/products/get-products`
+- `params: GetProductsParams | dict[str, Any] | None` **(Optional):** Filter and pagination query parameters (`status`, `quantityType`, `quantityStock`, `quantityStockType`, `productPrice`, `productPriceType`, `searchPlanText`, `startDate`, `endDate`, `limit`, `page`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_product_details(identifier, options=None)`
+
+Retrieves detailed information for a specific product.
+
+- **Endpoint:** `GET /api/payment-service/external/v1/products/get-product-details`
+- `identifier: ProductId | ProductIdentifierObject` **(Required):** Product ID value or dict containing `productId` or `id`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `delete_product(payload, options=None)` and `archive_product(payload, options=None)`
+
+Deletes or archives/unarchives an existing product.
+
+- **Endpoints:** `POST /api/payment-service/external/v1/products/delete-product` and `POST /api/payment-service/external/v1/products/archive-product`
+- `payload: ProductStatusActionPayload | dict[str, Any]` **(Required):** Dict with `productId` and boolean `status`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `update_product_details(payload, options=None)`
+
+Updates detailed information for an existing product.
+
+- **Endpoint:** `PUT /api/payment-service/external/v1/products/update-product-details`
+- `payload: UpdateProductDetailsPayload | dict[str, Any]` **(Required):** Dict containing all required product configuration, pricing, inventory, and checkout fields.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `product_upload_media(payload, options=None)` and `add_digital_download_files(payload, options=None)`
+
+Uploads product media or digital download files using multipart `data` and `files`.
+
+- **Endpoints:** `POST /api/payment-service/external/v1/products/product-upload-media` and `POST /api/payment-service/external/v1/products/add-digital-download-files`
+- `payload: ProductFileUploadPayload | dict[str, Any]` **(Required):** Dict with `productId` and `media`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_product_media(identifier, options=None)`, `get_product_inventory_details(identifier, options=None)`, `get_digital_download_files(identifier, options=None)`, and `get_delivery_fees(identifier, options=None)`
+
+Retrieves product media, inventory details, digital download files, or delivery fees by product ID.
+
+- **Endpoints:** `GET /api/payment-service/external/v1/products/get-product-media`, `GET /api/payment-service/external/v1/products/get-product-inventory-details`, `GET /api/payment-service/external/v1/products/get-digital-download-files`, and `GET /api/payment-service/external/v1/products/get-delivery-fees`
+- `identifier: ProductId | ProductIdentifierObject` **(Required):** Product ID value or dict containing `productId` or `id`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `delete_product_media(payload, options=None)`, `rename_digital_download_files(payload, options=None)`, `delete_digital_download_files(payload, options=None)`, and `set_download_link_expiry(payload, options=None)`
+
+Manages product media deletion, digital download file renaming/deletion, and download link expiry settings.
+
+- **Endpoints:** `POST /api/payment-service/external/v1/products/delete-product-media`, `PUT /api/payment-service/external/v1/products/rename-digital-download-files`, `POST /api/payment-service/external/v1/products/delete-digital-download-files`, and `PUT /api/payment-service/external/v1/products/set-download-link-expiry`
+- `payload` **(Required):** Dict matching the respective operation payload schema.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `add_delivery_fees(payload, options=None)`, `update_delivery_fees(payload, options=None)`, `delete_delivery_fees(payload, options=None)`, and `slug_exist(payload, options=None)`
+
+Manages delivery fees per location and checks product slug availability.
+
+- **Endpoints:** `POST /api/payment-service/external/v1/products/add-delivery-fees`, `PUT /api/payment-service/external/v1/products/update-delivery-fees`, `POST /api/payment-service/external/v1/products/delete-delivery-fees`, and `POST /api/payment-service/external/v1/products/slugExist`
+- `payload` **(Required):** Delivery fee payload dict or slug string/dict.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `add_discount_code(payload, options=None)`, `get_discount_codes(params=None, options=None)`, `update_discount_code_details(payload=None, options=None)`, and `verify_discount_code(payload, options=None)`
+
+Creates, lists, updates, and verifies product discount codes.
+
+- **Endpoints:** `POST /api/payment-service/external/v1/products/add-discount-code`, `GET /api/payment-service/external/v1/products/get-discount-codes`, `PUT /api/payment-service/external/v1/products/update-discount-code-details`, and `POST /api/payment-service/external/v1/products/verify-discount-code`
+- `params` / `payload` **(Required/Optional):** Discount code parameters or payload dicts as documented on each method.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+### Recipients Resource (`paymish.resources.recipients.Recipients`)
+
+#### `get_recipient_list(params, options=None)`
+
+Retrieves a paginated list of transfer recipients for a business.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/transfer/get-recipient-list`
+- `params: GetRecipientListParams | dict[str, Any]` **(Required):** Dict with required `businessId`, `limit`, and `page`, plus optional `status` (`bool`) and `searchRecipientAccountName` (`str`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_recipient_details(identifier, options=None)`
+
+Retrieves details for a specific recipient by recipient code.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/transfer/get-recipient-details`
+- `identifier: str | RecipientCodeObject | Mapping[str, Any]` **(Required):** Recipient code string or dict containing `recipientCode`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `delete_recipient(identifier, options=None)`
+
+Deletes a transfer recipient by recipient ID.
+
+- **Endpoint:** `DELETE /api/transaction-service/external/v1/transfer/recipient`
+- `identifier: RecipientId | RecipientIdObject | Mapping[str, Any]` **(Required):** Recipient ID value or dict containing `recipientId`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `blacklist_recipient(payload, options=None)`
+
+Blacklists or unblacklists a transfer recipient.
+
+- **Endpoint:** `POST /api/transaction-service/external/v1/transfer/blacklist-recipient`
+- `payload: BlacklistRecipientPayload | dict[str, Any]` **(Required):** Dict with `recipientId` and boolean `isBlackListed`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
 ---
 
 ## Error Handling
