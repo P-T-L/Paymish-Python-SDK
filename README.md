@@ -337,6 +337,35 @@ Initializes a transaction with a Dynamic Virtual Account (DVA).
 - `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
 - **Returns:** `dict[str, Any]` API response payload.
 
+### Invoices Resource (`paymish.resources.invoices.Invoices`)
+
+#### `create_invoice(payload, options=None)`
+
+Creates an invoice.
+
+- **Endpoint:** `POST /api/payment-service/external/v1/invoices`
+- `payload: CreateInvoicePayload` **(Required):** Dict with `customerEmail` (`str`), `amount` (`int | float`), and optional `note` (`str`) or `sendImmediately` (`bool`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `list_invoices(params=None, options=None)`
+
+Retrieves a paginated list of invoices with optional filters.
+
+- **Endpoint:** `GET /api/payment-service/external/v1/invoices`
+- `params: ListInvoicesParams | dict[str, Any] | None` **(Optional):** Query parameters such as `status`, `startDate`, `endDate`, `search`, `page`, and `limit`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_invoice_by_id(invoice_id, options=None)`
+
+Retrieves a single invoice by its ID.
+
+- **Endpoint:** `GET /api/payment-service/external/v1/invoices/{id}`
+- `invoice_id: int | str | InvoiceIdentifierObject` **(Required):** Invoice ID value or dict containing `invoiceId` or `id`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
 ---
 
 ## Error Handling
