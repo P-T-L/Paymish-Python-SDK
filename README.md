@@ -484,6 +484,71 @@ Creates a payment page via the transaction service.
 - `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
 - **Returns:** `dict[str, Any]` API response payload.
 
+### Plans Resource (`paymish.resources.plans.Plans`)
+
+#### `create_plan(payload, options=None)`
+
+Creates a new payment plan.
+
+- **Endpoint:** `POST /api/payment-service/external/v1/plans/create-plan`
+- `payload: CreatePlanPayload` **(Required):** Dict with `businessId`, `planName`, `planDescription`, `planAmount`, `interval`, `maxNoOfPayment`, and `isSubscriptionPageForThisPlan`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_plans(params=None, options=None)`
+
+Retrieves a paginated list of payment plans with optional filters.
+
+- **Endpoint:** `GET /api/payment-service/external/v1/plans/get-plans`
+- `params: GetPlansParams | dict[str, Any] | None` **(Optional):** Filter and pagination query parameters (`status`, `interval`, `noOfSubscriptions`, `amount`, `revenueAmount`, `searchPlanText`, `startDate`, `endDate`, `limit`, `page`, and comparison types).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_plan_details(identifier, options=None)`
+
+Retrieves detailed information for a specific payment plan.
+
+- **Endpoint:** `GET /api/payment-service/external/v1/plans/get-plan-details`
+- `identifier: PlanId | PlanIdentifierObject` **(Required):** Plan ID value or dict containing `planId` or `id`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `update_plan_details(payload, options=None)`
+
+Updates details for an existing payment plan.
+
+- **Endpoint:** `PUT /api/payment-service/external/v1/plans/update-plan-details`
+- `payload: UpdatePlanDetailsPayload` **(Required):** Dict with `planId`, `planName`, `planDescription`, `planAmount`, `interval`, and `maxNoOfPayment`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `delete_plan(payload, options=None)`
+
+Deletes or updates the status of an existing payment plan.
+
+- **Endpoint:** `POST /api/payment-service/external/v1/plans/delete-plan`
+- `payload: DeletePlanPayload` **(Required):** Dict with `planId` and `status`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `list_plans_transaction_service(params=None, options=None)`
+
+Retrieves a list of payment plans via the transaction service.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/plans`
+- `params: ListTransactionPlansParams | dict[str, Any] | None` **(Optional):** Query parameters such as `page`, `limit`, and `search`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `create_plan_transaction_service(payload=None, options=None)`
+
+Creates a new payment plan via the transaction service.
+
+- **Endpoint:** `POST /api/transaction-service/external/v1/plans`
+- `payload: dict[str, Any] | None` **(Optional):** Request payload dict (defaults to `{}`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
 ---
 
 ## Error Handling
