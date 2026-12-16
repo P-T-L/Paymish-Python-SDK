@@ -366,6 +366,124 @@ Retrieves a single invoice by its ID.
 - `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
 - **Returns:** `dict[str, Any]` API response payload.
 
+### Payment Pages Resource (`paymish.resources.payment_pages.PaymentPages`)
+
+#### `check_custom_link_exists(payload, options=None)`
+
+Checks if a custom payment page link exists.
+
+- **Endpoint:** `POST /api/payment-service/external/v1/payment-pages/custom-link-check-exist`
+- `payload: CheckCustomLinkExistsPayload` **(Required):** Dict containing `customLink` (`str`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `create_payment_page(payload, options=None)`
+
+Creates a new payment page (supports optional `image` upload).
+
+- **Endpoint:** `POST /api/payment-service/external/v1/payment-pages/create-pages`
+- `payload: CreatePaymentPagePayload | dict[str, Any]` **(Required):** Dict with `businessId` (`int`), `pageName` (`str`), and optional `image`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_payment_pages(params=None, options=None)`
+
+Retrieves a paginated list of payment pages with optional filters.
+
+- **Endpoint:** `GET /api/payment-service/external/v1/payment-pages/get-pages`
+- `params: GetPaymentPagesParams | dict[str, Any] | None` **(Optional):** Query parameters such as `status`, `searchPageText`, `startDate`, `endDate`, `page`, `limit`, and `sort`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_page_details(params, options=None)`
+
+Retrieves details of a specific payment page by its ID.
+
+- **Endpoint:** `GET /api/payment-service/external/v1/payment-pages/get-page-details`
+- `params: PaymentPageId | PaymentPageIdObject` **(Required):** Page ID value or dict containing `pageId` or `id`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `update_payment_page(payload, options=None)`
+
+Updates the details of an existing payment page.
+
+- **Endpoint:** `PUT /api/payment-service/external/v1/payment-pages/update-page-details`
+- `payload: UpdatePaymentPagePayload | dict[str, Any]` **(Required):** Dict containing `pageId` (or `id`) and optional update fields (`pageName`, `image`, etc.).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `update_page_status(payload, options=None)`
+
+Updates the status of a specific payment page.
+
+- **Endpoint:** `PUT /api/payment-service/external/v1/payment-pages/update-page-status`
+- `payload: UpdatePageStatusPayload` **(Required):** Dict containing `pageId` and `status` (`str`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `delete_page(payload, options=None)`
+
+Deletes (or marks as deleted) a payment page.
+
+- **Endpoint:** `POST /api/payment-service/external/v1/payment-pages/delete-page`
+- `payload: DeletePagePayload` **(Required):** Dict containing `pageId` and `isDeleted` (`bool`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_associated_products(params, options=None)`
+
+Retrieves products associated with a payment page.
+
+- **Endpoint:** `GET /api/payment-service/external/v1/payment-pages/payment-page-get-product`
+- `params: PaymentPageId | GetAssociatedProductsParams` **(Required):** Page ID value or dict with `pageId` (or `id`) and optional `searchProduct`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `add_product_to_payment_page(payload, options=None)`
+
+Adds products to a payment page.
+
+- **Endpoint:** `POST /api/payment-service/external/v1/payment-pages/payment-page-add-product`
+- `payload: AddProductToPaymentPagePayload` **(Required):** Dict with `pageId` (or `id`) and `productIds` (`str` or `list[int | str]`, comma-joined when passed as a list).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `delete_product_from_payment_page(payload, options=None)`
+
+Deletes a product from a payment page.
+
+- **Endpoint:** `POST /api/payment-service/external/v1/payment-pages/payment-page-delete-product`
+- `payload: PaymentPageId | DeleteProductFromPaymentPageObject` **(Required):** Product-page ID value or dict with `paymentPageProductId` or `id`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `initiate_checkout_dynamic_virtual_account(payload, options=None)`
+
+Initiates a dynamic virtual account for a payment page checkout session.
+
+- **Endpoint:** `POST /api/payment-service/external/v1/payment-pages/initiate-initialize-checkout-dynamic-virtual-account`
+- `payload: InitiateCheckoutDvaPayload` **(Required):** Dict with `accessCode` (or `access_code`), numeric `amount`, and optional `email`, `pageReference` (or `page_reference`), or `transferSelectedAt`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `list_payment_pages(options=None)`
+
+Retrieves a list of payment pages via the transaction service.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/payment-pages`
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `create_payment_page_transaction_service(payload=None, options=None)`
+
+Creates a payment page via the transaction service.
+
+- **Endpoint:** `POST /api/transaction-service/external/v1/payment-pages`
+- `payload: dict[str, Any] | None` **(Optional):** Request payload dict (defaults to `{}`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
 ---
 
 ## Error Handling
