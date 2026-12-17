@@ -1025,6 +1025,62 @@ Fetches a transaction by its ID.
 - `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
 - **Returns:** `dict[str, Any]` API response payload.
 
+### Transfer Resource (`paymish.resources.transfer.Transfer`)
+
+#### `get_all_banks(params=None, options=None)`
+
+Retrieves the list of banks for transfers.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/transfer/all-banks`
+- `params: Mapping[str, Any] | None` **(Optional):** Query filter parameters.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `create_single_transfer(payload, options=None)`
+
+Initiates a single transfer to a user.
+
+- **Endpoint:** `POST /api/transaction-service/external/v1/transfer/create-single-transfer`
+- `payload: CreateSingleTransferPayload | dict[str, Any]` **(Required):** Dict with required `amount`, `bankCode`, `accountNumber`, `accountName`, `emailAddress`, and `transferReference`, plus optional `bankName` and `transferNote`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_transfer_list(params, options=None)`
+
+Retrieves a paginated list of transfers with required and optional query filters.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/transfer/get-transfer-list`
+- `params: GetTransferListParams | dict[str, Any]` **(Required):** Dict with required `businessId`, `limit`, and `page`, plus optional `transferReference` and `status`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_balance(params, options=None)`
+
+Retrieves the transfer balance for a business.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/transfer/balance`
+- `params: GetTransferBalanceParams | dict[str, Any]` **(Required):** Dict containing `businessId`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_transfer_details(params, options=None)`
+
+Retrieves transfer details.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/transfer/transfer-details`
+- `params: GetTransferDetailsParams | dict[str, Any]` **(Required):** Dict containing `transferCode`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `submit_bulk_transfer(payload, options=None)`
+
+Submits a bulk transfer.
+
+- **Endpoint:** `POST /api/transaction-service/external/v1/transfer/submit-bulk-transfer`
+- `payload: SubmitBulkTransferPayload | dict[str, Any]` **(Required):** Dict with `debitBankCode`, `debitAccountNumber`, and `data` list of transfer items.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
 ---
 
 ## Error Handling
