@@ -1101,6 +1101,53 @@ Retrieves a list of recipients.
 - `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
 - **Returns:** `dict[str, Any]` API response payload.
 
+### Utility Resource (`paymish.resources.utility.Utility`)
+
+#### `fetch_biller_groups(params=None, options=None)`
+
+Fetches utility biller groups.
+
+- **Endpoint:** `GET /api/payment-service/external/v1/utility/biller-groups`
+- `params: Mapping[str, Any] | None` **(Optional):** Optional query filter parameters.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `fetch_billers_by_group_id(group_id, options=None)`
+
+Fetches billers by biller group ID.
+
+- **Endpoint:** `GET /api/payment-service/external/v1/utility/billers/group/{groupId}`
+- `group_id: UtilityEntityId` **(Required):** Biller group ID (`int` or `str`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `fetch_packages_by_biller_id(biller_id, options=None)`
+
+Fetches packages by biller ID.
+
+- **Endpoint:** `GET /api/payment-service/external/v1/utility/packages/biller/{billerId}`
+- `biller_id: UtilityEntityId` **(Required):** Biller ID (`int` or `str`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `customer_lookup(payload=None, options=None)` and `process_payment(payload=None, options=None)`
+
+Looks up utility customer details or processes a utility payment.
+
+- **Endpoints:** `POST /api/payment-service/external/v1/utility/transactions/customer-lookup` and `POST /api/payment-service/external/v1/utility/transactions/process-payment`
+- `payload: Mapping[str, Any] | None` **(Optional):** Customer lookup or utility payment payload dict.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `payment_lookup(params, options=None)`
+
+Performs a payment lookup for utilities by payment reference.
+
+- **Endpoint:** `GET /api/payment-service/external/v1/utility/transactions/payment-lookup`
+- `params: UtilityPaymentLookupParams | Mapping[str, Any]` **(Required):** Dict containing non-empty `paymentReference`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
 ---
 
 ## Error Handling
