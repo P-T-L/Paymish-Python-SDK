@@ -758,6 +758,102 @@ Deletes or removes a subaccount from a split page.
 - `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
 - **Returns:** `dict[str, Any]` API response payload.
 
+### Subaccounts Resource (`paymish.resources.subaccounts.Subaccounts`)
+
+#### `create_subaccount(payload, options=None)`
+
+Creates a new subaccount.
+
+- **Endpoint:** `POST /api/transaction-service/external/v1/subaccounts/`
+- `payload: CreateSubaccountPayload | dict[str, Any]` **(Required):** Dict with `business_name`, `account_number`, `percentage_charge`, `currency`, `bank`, and `account_name`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_all_subaccounts(params, options=None)`
+
+Retrieves a paginated list of all subaccounts with required and optional filters.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/subaccounts/all`
+- `params: GetAllSubaccountsParams | dict[str, Any]` **(Required):** Dict with required `page`, `limit`, `sort`, and `sortKey`, plus optional `searchString`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_subaccount_by_id(identifier, options=None)`
+
+Retrieves a subaccount by its unique identifier.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/subaccounts/{id}`
+- `identifier: SubaccountId | SubaccountIdObject | Mapping[str, Any]` **(Required):** Subaccount ID value or dict containing `id`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `update_subaccount(identifier, payload=None, options=None)`
+
+Updates an existing subaccount by ID.
+
+- **Endpoint:** `PUT /api/transaction-service/external/v1/subaccounts/{id}`
+- `identifier` **(Required):** Subaccount ID value or dict containing `id` (which can also serve as the payload when `payload` is omitted).
+- `payload` **(Optional when `id` is inside `identifier`):** Update payload dict.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `delete_subaccount(identifier, options=None)`
+
+Deletes a subaccount by its unique identifier.
+
+- **Endpoint:** `DELETE /api/transaction-service/external/v1/subaccounts/{id}`
+- `identifier: SubaccountId | SubaccountIdObject | Mapping[str, Any]` **(Required):** Subaccount ID value or dict containing `id`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+### Subscription Resource (`paymish.resources.subscription.Subscription`)
+
+#### `get_all_subscriptions(params=None, options=None)`
+
+Retrieves a paginated list of all subscriptions with optional query filters.
+
+- **Endpoint:** `GET /api/payment-service/external/v1/subscription/all`
+- `params: GetAllSubscriptionsParams | dict[str, Any] | None` **(Optional):** Query parameters such as `page`, `limit`, `name`, `status`, `amount`, `expiry_start`, `expiry_end`, `sort`, and `order`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `create_subscription(payload, options=None)`
+
+Creates a new subscription.
+
+- **Endpoint:** `POST /api/payment-service/external/v1/subscription`
+- `payload: CreateSubscriptionPayload | dict[str, Any]` **(Required):** Dict with `planId`, `planName`, `customerId`, `amount`, `nextPaymentDate`, `startDate`, `subscriptionCode`, `paymentCount`, `interval`, and `status`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_subscription_by_id(identifier, options=None)`
+
+Retrieves a subscription by its unique ID.
+
+- **Endpoint:** `GET /api/payment-service/external/v1/subscription/{id}`
+- `identifier: SubscriptionId | SubscriptionIdObject | Mapping[str, Any]` **(Required):** Subscription ID value or dict containing `id`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `update_subscription(identifier, payload=None, options=None)`
+
+Updates an existing subscription by ID.
+
+- **Endpoint:** `PUT /api/payment-service/external/v1/subscription/{id}`
+- `identifier` **(Required):** Subscription ID value or dict containing `id` (which can also serve as the payload when `payload` is omitted).
+- `payload` **(Optional when `id` is inside `identifier`):** Update payload dict.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `delete_subscription(identifier, options=None)`
+
+Deletes a subscription by its unique ID.
+
+- **Endpoint:** `DELETE /api/payment-service/external/v1/subscription/{id}`
+- `identifier: SubscriptionId | SubscriptionIdObject | Mapping[str, Any]` **(Required):** Subscription ID value or dict containing `id`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
 ---
 
 ## Error Handling
