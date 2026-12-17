@@ -931,6 +931,53 @@ Updates an existing transaction-level dispute by its ID.
 - `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
 - **Returns:** `dict[str, Any]` API response payload.
 
+### Transaction Resource (`paymish.resources.transaction.Transaction`)
+
+#### `get_documents(params, options=None)`
+
+Retrieves a paginated list of transaction documents with required and optional query filters.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/list`
+- `params: GetTransactionDocumentsParams | dict[str, Any]` **(Required):** Dict with required `businessId`, `limit`, and `page`, plus optional filter parameters.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `transaction_with_card(payload, options=None)`, `transaction_with_ndd(payload, options=None)`, `transaction_with_qr(payload, options=None)`, `transaction_with_bank(payload, options=None)`, and `transaction_with_ussd(payload, options=None)`
+
+Initiates transactions across card, NDD (Direct Debit), QR, bank, and USSD channels.
+
+- **Endpoints:** `POST /api/transaction-service/external/v1/transaction-with-{card|ndd|qr|bank|ussd}`
+- `payload` **(Required):** Channel-specific transaction payload dict.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_bank_list(params=None, options=None)`, `verify_bank_details(payload, options=None)`, `verify_ussd_transaction(payload, options=None)`, and `verify_account(payload, options=None)`
+
+Retrieves available banks and verifies bank details, USSD transactions, or bank accounts.
+
+- **Endpoints:** `GET /api/transaction-service/external/v1/bank-list`, `POST /api/transaction-service/external/v1/bank-verify`, `POST /api/transaction-service/external/v1/transaction-with-ussd-verify`, and `POST /api/transaction-service/external/v1/verify-account`
+- `params` / `payload` **(Required/Optional):** Query parameters or verification payload dict.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `refund_transaction(payload, options=None)`, `get_refund_list(params, options=None)`, `get_refund_details(params, options=None)`, and `get_refund_by_reference(params, options=None)`
+
+Initiates refunds and queries refund records by list filters, refund ID/reference, or refund reference.
+
+- **Endpoints:** `POST /api/transaction-service/external/v1/refund-transaction`, `GET /api/transaction-service/external/v1/refund-list`, `GET /api/transaction-service/external/v1/refund-details`, and `GET /api/transaction-service/external/v1/refund-by-reference`
+- `params` / `payload` **(Required):** Refund payload or query parameter dict (`from_` in `get_refund_list` serializes as `from`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_debit_accounts(params=None, options=None)` and `get_scheduled_transactions(params, options=None)`
+
+Retrieves debit accounts with balances and scheduled transactions.
+
+- **Endpoints:** `GET /api/transaction-service/external/v1/debit-accounts` and `GET /api/transaction-service/external/v1/scheduled-transactions`
+- `params` **(Required/Optional):** Query parameters dict (`scheduleId` is required for `get_scheduled_transactions`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
 ---
 
 ## Error Handling
