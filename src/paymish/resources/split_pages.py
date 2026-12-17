@@ -100,10 +100,7 @@ def _resolve_split_page_id(
     error_message: str,
 ) -> SplitPageId:
     """Extract and validate a split page ID from a primitive or mapping."""
-    if isinstance(identifier, Mapping):
-        raw_id = identifier.get("id")
-    else:
-        raw_id = identifier
+    raw_id = identifier.get("id") if isinstance(identifier, Mapping) else identifier
 
     if not _is_valid_id(raw_id):
         raise ValueError(error_message)

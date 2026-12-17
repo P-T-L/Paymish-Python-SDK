@@ -1,15 +1,32 @@
 folder_structure
 
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 *$py.class
+*.so
 
 # Virtual environments & build/test artifacts
 .venv/
+venv/
+ENV/
 build/
 dist/
 *.egg-info/
+.eggs/
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.pyright/
+.coverage
+htmlcov/
+
+# Editor / OS files
 .vscode/
+.DS_Store
+Thumbs.db

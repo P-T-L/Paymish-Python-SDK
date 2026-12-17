@@ -20,6 +20,16 @@ The Python SDK for integrating with the **Paymish API**, built around `requests`
 
 ## Installation
 
+> **Requirement:** Python `>= 3.11` is targeted in `pyproject.toml`, with `requests` as the runtime HTTP dependency.
+
+### From Package / Registry
+
+```bash
+pip install paymish-sdk
+```
+
+### From Source (Local Development)
+
 Clone the repository and install in editable mode from the project root:
 
 ```bash
@@ -28,21 +38,47 @@ source .venv/bin/activate
 pip install -e .
 ```
 
-> **Requirement:** Python `>= 3.11` is targeted in `pyproject.toml`, with `requests` as the runtime HTTP dependency.
-
 ---
 
 ## Quick Start
+
+### Using the `Paymish` Client
+
+```python
+from paymish import Paymish, PaymishError
+
+sdk = Paymish(
+    base_url="[https://api.paymish.com](https://api.paymish.com)",  # Optional (default: "[https://api.paymish.com](https://api.paymish.com)")
+    timeout=10.0,  # Optional request timeout in seconds (default: 10.0)
+    max_retries=3,  # Optional max retries on 5xx and timeouts (default: 3)
+    retry_delay_ms=500,  # Optional initial backoff delay in ms (default: 500)
+)
+
+try:
+    token_response = sdk.auth.generate_token(
+        {
+            "public_key": "pk_test_123456789",
+            "secret_key": "sk_test_987654321",
+        }
+    )
+    print("Token response:", token_response)
+except PaymishError as exc:
+    print(f"PaymishError [{exc.status_code}]: {exc.message}")
+    print("Errors:", exc.errors)
+    print("Sanitized Request Data:", exc.request_data)
+```
+
+### Using `HttpClient` Directly
 
 ```python
 from paymish.client import HttpClient
 from paymish.exceptions import PaymishError
 
 client = HttpClient(
-    base_url="[https://api.paymish.com](https://api.paymish.com)",  # Optional (default: "[https://api.paymish.com](https://api.paymish.com)")
-    timeout=10.0,  # Optional request timeout in seconds (default: 10.0)
-    max_retries=3,  # Optional max retries on 5xx and timeouts (default: 3)
-    retry_delay_ms=500,  # Optional initial backoff delay in ms (default: 500)
+    base_url="[https://api.paymish.com](https://api.paymish.com)",
+    timeout=10.0,
+    max_retries=3,
+    retry_delay_ms=500,
 )
 
 try:
@@ -1202,9 +1238,9 @@ client = HttpClient()
 try:
     client.request("GET", "/v1/example")
 except PaymishError as exc:
-    print(exc.status_code)   # HTTP status code (e.g., 400, 401, 408, 422, 500)
-    print(exc.message)       # Human-readable error message
-    print(exc.errors)        # Server error details or timeout metadata
+    print(exc.status_code)  # HTTP status code (e.g., 400, 401, 408, 422, 500)
+    print(exc.message)  # Human-readable error message
+    print(exc.errors)  # Server error details or timeout metadata
     print(exc.request_data)  # Sanitized request payload (when request_data is provided)
 ```
 

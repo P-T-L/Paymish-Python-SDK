@@ -165,7 +165,8 @@ class Dispute:
             or not payload.get("status")
         ):
             raise ValueError(
-                "Invalid payload: 'tnxRef', 'reason', and 'status' are required to update a dispute."
+                "Invalid payload: 'tnxRef', 'reason', and 'status' are required to update a "
+                "dispute."
             )
 
         return self._client.request(

@@ -72,10 +72,7 @@ def _resolve_subaccount_id(
     error_message: str,
 ) -> SubaccountId:
     """Extract and validate a subaccount ID from a primitive or mapping."""
-    if isinstance(identifier, Mapping):
-        raw_id = identifier.get("id")
-    else:
-        raw_id = identifier
+    raw_id = identifier.get("id") if isinstance(identifier, Mapping) else identifier
 
     if not _is_valid_id(raw_id):
         raise ValueError(error_message)

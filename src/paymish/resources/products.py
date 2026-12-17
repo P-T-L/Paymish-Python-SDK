@@ -836,10 +836,7 @@ class Products:
 
         POST /api/payment-service/external/v1/products/slugExist
         """
-        if isinstance(payload, Mapping):
-            raw_slug = payload.get("slug")
-        else:
-            raw_slug = payload
+        raw_slug = payload.get("slug") if isinstance(payload, Mapping) else payload
 
         if not isinstance(raw_slug, str) or not raw_slug.strip():
             raise ValueError("Invalid payload: 'slug' is required.")

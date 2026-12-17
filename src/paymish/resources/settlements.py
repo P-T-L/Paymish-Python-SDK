@@ -69,10 +69,7 @@ def _resolve_settlement_reference(
     reference: str | SettlementReferenceObject | Mapping[str, Any],
 ) -> str:
     """Extract and validate a non-empty settlement reference for path interpolation."""
-    if isinstance(reference, Mapping):
-        raw_ref = reference.get("reference")
-    else:
-        raw_ref = reference
+    raw_ref = reference.get("reference") if isinstance(reference, Mapping) else reference
 
     if not isinstance(raw_ref, str) or not raw_ref.strip():
         raise ValueError(

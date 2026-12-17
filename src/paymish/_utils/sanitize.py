@@ -34,9 +34,7 @@ def sanitize(data: Any) -> Any:
         sanitized: dict[str, Any] = {}
         for key, value in data.items():
             key_str = str(key)
-            is_sensitive = any(
-                sensitive_key in key_str.lower() for sensitive_key in SENSITIVE_KEYS
-            )
+            is_sensitive = any(sensitive_key in key_str.lower() for sensitive_key in SENSITIVE_KEYS)
 
             if is_sensitive and isinstance(value, str):
                 # Keep first 4 characters for debugging, redact the rest
