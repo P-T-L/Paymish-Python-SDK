@@ -1148,6 +1148,45 @@ Performs a payment lookup for utilities by payment reference.
 - `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
 - **Returns:** `dict[str, Any]` API response payload.
 
+### Virtual Accounts Resource (`paymish.resources.virtual_accounts.VirtualAccounts`)
+
+#### `list_virtual_accounts(params=None, options=None)`
+
+Retrieves a list of virtual accounts.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/virtual-accounts`
+- `params: ListVirtualAccountsParams | Mapping[str, Any] | None` **(Optional):** Optional query parameters (`page`, `limit`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `create_virtual_account(payload=None, options=None)`
+
+Creates a virtual account.
+
+- **Endpoint:** `POST /api/transaction-service/external/v1/virtual-accounts`
+- `payload: CreateVirtualAccountPayload | Mapping[str, Any] | None` **(Optional):** Virtual account payload dict (`customerId`, `accountName`, `currency`, `bankCode`, `isLive`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_virtual_account(account_id, options=None)`
+
+Retrieves virtual account details by ID.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/virtual-accounts/{id}`
+- `account_id: VirtualAccountId` **(Required):** Virtual account ID (`str` or `int`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `update_virtual_account(account_id, payload=None, options=None)`
+
+Updates a virtual account by ID.
+
+- **Endpoint:** `PUT /api/transaction-service/external/v1/virtual-accounts/{id}`
+- `account_id: VirtualAccountId` **(Required):** Virtual account ID (`str` or `int`).
+- `payload: UpdateVirtualAccountPayload | Mapping[str, Any] | None` **(Optional):** Update payload dict (`accountName`, `active`, `isLive`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
 ---
 
 ## Error Handling
