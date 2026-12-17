@@ -1081,6 +1081,26 @@ Submits a bulk transfer.
 - `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
 - **Returns:** `dict[str, Any]` API response payload.
 
+### Transfers Resource (`paymish.resources.transfers.Transfers`)
+
+#### `list_transfers(params=None, options=None)`
+
+Retrieves a list of transfers.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/get-transfer-list`
+- `params: TransfersListParams | dict[str, Any] | None` **(Optional):** Optional query parameters (`businessId`, `page`, `limit`, `status`, `transferReference`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `list_recipients(params=None, options=None)`
+
+Retrieves a list of recipients.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/get-recipient-list`
+- `params: TransfersListParams | dict[str, Any] | None` **(Optional):** Optional query parameters (`businessId`, `page`, `limit`, `status`, `transferReference`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
 ---
 
 ## Error Handling
