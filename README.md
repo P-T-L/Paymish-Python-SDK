@@ -893,6 +893,44 @@ Updates an existing transaction customer by ID.
 - `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
 - **Returns:** `dict[str, Any]` API response payload.
 
+### Transaction Disputes Resource (`paymish.resources.transaction_disputes.TransactionDisputes`)
+
+#### `list_disputes(options=None)`
+
+Retrieves the list of transaction-level disputes.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/disputes`
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `create_dispute(payload=None, options=None)`
+
+Creates a new transaction-level dispute.
+
+- **Endpoint:** `POST /api/transaction-service/external/v1/disputes`
+- `payload: Mapping[str, Any] | None` **(Optional):** Dispute payload mapping (defaults to `{}`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_dispute_by_id(dispute_id, options=None)`
+
+Retrieves a transaction-level dispute by its ID.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/disputes/{id}`
+- `dispute_id: TransactionDisputeId | TransactionDisputeIdentifierObject | Mapping[str, Any]` **(Required):** Dispute ID value or dict containing `disputeId` or `id`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `update_dispute(dispute_id, payload, options=None)`
+
+Updates an existing transaction-level dispute by its ID.
+
+- **Endpoint:** `PUT /api/transaction-service/external/v1/disputes/{id}`
+- `dispute_id: TransactionDisputeId | TransactionDisputeIdentifierObject | Mapping[str, Any]` **(Required):** Dispute ID value or dict containing `disputeId` or `id`.
+- `payload: Mapping[str, Any]` **(Required):** Update payload mapping.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
 ---
 
 ## Error Handling
