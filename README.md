@@ -978,6 +978,53 @@ Retrieves debit accounts with balances and scheduled transactions.
 - `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
 - **Returns:** `dict[str, Any]` API response payload.
 
+### Transactions Resource (`paymish.resources.transactions.Transactions`)
+
+#### `verify_transaction(reference, options=None)`
+
+Verifies a transaction by its reference.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/verify/{reference}`
+- `reference: str` **(Required):** Non-empty transaction reference string.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_transaction_statistics(params=None, options=None)`
+
+Retrieves transaction statistics.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/listStatistics`
+- `params: TransactionQueryParams | dict[str, Any] | None` **(Optional):** Query filters such as `businessId`, `from_` (serialized as `from`), `to`, and `status`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `export_transactions_csv(params=None, options=None)`
+
+Exports transactions as a CSV list.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/csv-list`
+- `params: TransactionQueryParams | dict[str, Any] | None` **(Optional):** Query filters such as `businessId`, `from_` (serialized as `from`), `to`, and `status`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `list_pay_plus_banks(params=None, options=None)`
+
+Lists PayPlus banks.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/bank-list-payplus`
+- `params: TransactionQueryParams | dict[str, Any] | None` **(Optional):** Optional query filter parameters.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `fetch_transaction(tx_id, options=None)`
+
+Fetches a transaction by its ID.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/fetch/{id}`
+- `tx_id: TransactionId` **(Required):** Transaction ID (`int` or `str`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
 ---
 
 ## Error Handling
