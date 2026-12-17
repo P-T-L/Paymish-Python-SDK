@@ -679,6 +679,27 @@ Blacklists or unblacklists a transfer recipient.
 - `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
 - **Returns:** `dict[str, Any]` API response payload.
 
+### Settlements Resource (`paymish.resources.settlements.Settlements`)
+
+#### `list_settlements(params=None, options=None)`
+
+Retrieves a list of settlements with optional filtering and pagination.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/settlements`
+- `params: ListSettlementsParams | dict[str, Any] | None` **(Optional):** Query parameters such as `page`, `limit`, `status`, `from_` (serialized as `from`), and `to`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `list_settlement_transactions(reference, params=None, options=None)`
+
+Retrieves a list of transactions associated with a specific settlement reference.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/settlements/{reference}/transactions`
+- `reference: str | SettlementReferenceObject | Mapping[str, Any]` **(Required):** Settlement reference string or dict containing `reference`.
+- `params: ListSettlementTransactionsParams | dict[str, Any] | None` **(Optional):** Pagination query parameters (`page`, `limit`).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
 ---
 
 ## Error Handling
