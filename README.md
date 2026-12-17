@@ -854,6 +854,45 @@ Deletes a subscription by its unique ID.
 - `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
 - **Returns:** `dict[str, Any]` API response payload.
 
+### Transaction Customer Resource (`paymish.resources.transaction_customer.TransactionCustomer`)
+
+#### `list_customers(params=None, options=None)`
+
+Retrieves a paginated list of transaction customers.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/customers`
+- `params: ListTransactionCustomersParams | dict[str, Any] | None` **(Optional):** Query parameters such as `page`, `limit`, and `search`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `create_customer(payload, options=None)`
+
+Creates a new customer in the transaction service.
+
+- **Endpoint:** `POST /api/transaction-service/external/v1/customers`
+- `payload: Mapping[str, Any]` **(Required):** Customer payload mapping.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_customer_by_id(identifier, options=None)`
+
+Retrieves transaction customer details by ID.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/customers/{id}`
+- `identifier: TransactionCustomerId | TransactionCustomerIdentifierObject | Mapping[str, Any]` **(Required):** Customer ID value or dict containing `id` or `customerId`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `update_customer(identifier, payload, options=None)`
+
+Updates an existing transaction customer by ID.
+
+- **Endpoint:** `PUT /api/transaction-service/external/v1/customers/{id}`
+- `identifier: TransactionCustomerId | TransactionCustomerIdentifierObject | Mapping[str, Any]` **(Required):** Customer ID value or dict containing `id` or `customerId`.
+- `payload: Mapping[str, Any]` **(Required):** Update payload mapping.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
 ---
 
 ## Error Handling
