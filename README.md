@@ -700,6 +700,64 @@ Retrieves a list of transactions associated with a specific settlement reference
 - `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
 - **Returns:** `dict[str, Any]` API response payload.
 
+### Split Pages Resource (`paymish.resources.split_pages.SplitPages`)
+
+#### `create_split_page(payload, options=None)`
+
+Creates a new split page.
+
+- **Endpoint:** `POST /api/transaction-service/external/v1/split-page`
+- `payload: CreateSplitPagePayload | dict[str, Any]` **(Required):** Dict with required `name`, `type`, `currency`, `integration`, `domain`, and `active`, plus optional split configuration fields (`bearer_type`, `bearer_subaccount`, `is_dynamic`, `subaccounts`, `split_code`, etc.).
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_all_split_pages(params, options=None)`
+
+Retrieves a paginated list of all split pages with optional filters.
+
+- **Endpoint:** `GET /api/transaction-service/external/v1/split-page/all`
+- `params: GetAllSplitPagesParams | dict[str, Any]` **(Required):** Dict with required `page`, `limit`, and `sort`, plus optional `searchString`, `status`, `splitType`, and `category`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `get_split_page_by_id(identifier, options=None)` and `delete_split_page(identifier, options=None)`
+
+Retrieves or deletes a split page by its unique identifier.
+
+- **Endpoints:** `GET /api/transaction-service/external/v1/split-page/{id}` and `DELETE /api/transaction-service/external/v1/split-page/{id}`
+- `identifier: SplitPageId | SplitPageIdObject | Mapping[str, Any]` **(Required):** Split page ID value or dict containing `id`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `update_split_page(identifier, payload=None, options=None)`
+
+Updates an existing split page by ID.
+
+- **Endpoint:** `PUT /api/transaction-service/external/v1/split-page/{id}`
+- `identifier` **(Required):** Split page ID value or dict containing `id` (which can also act as the payload when `payload` is omitted).
+- `payload` **(Optional when `id` is inside `identifier`):** Update payload dict.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `add_subaccount_to_split_page(identifier, payload=None, options=None)` and `update_subaccount_in_split_page(identifier, payload=None, options=None)`
+
+Adds or updates a subaccount on an existing split page.
+
+- **Endpoints:** `POST /api/transaction-service/external/v1/split-page/{id}/subaccount/add` and `PUT /api/transaction-service/external/v1/split-page/{id}/subaccount/update`
+- `identifier` **(Required):** Split page ID value or dict containing `id`.
+- `payload` **(Required unless included in `identifier`):** Dict with `share` and `sub_account_id`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
+#### `delete_subaccount_from_split_page(identifier, options=None)`
+
+Deletes or removes a subaccount from a split page.
+
+- **Endpoint:** `DELETE /api/transaction-service/external/v1/split-page/{id}/subaccount/delete`
+- `identifier: SplitPageId | SplitPageIdObject | Mapping[str, Any]` **(Required):** Split page ID value or dict containing `id`.
+- `options: dict[str, Any] | None` **(Optional):** Request options or custom headers passed to `HttpClient.request`.
+- **Returns:** `dict[str, Any]` API response payload.
+
 ---
 
 ## Error Handling
